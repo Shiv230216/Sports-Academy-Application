@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:padding="0dp"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal">
+
+        <!-- Top App Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="#3949AB"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:elevation="4dp">
+
+            <TextView
+                android:id="@+id/tvAppBarTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add New Player"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+
+        <!-- Content Container with padding and top spacing -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:padding="16dp">
+
+            <!-- Spacer below app bar -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="16dp" />
+
+            <!-- Full Name -->
+            <EditText
+                android:id="@+id/etFullName"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Full Name"
+                android:padding="14dp"
+                android:background="@drawable/edittext_bg"
+                android:textColor="#212121"
+                android:textColorHint="#999999"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="sans-serif" />
+
+            <!-- Phone -->
+            <EditText
+                android:id="@+id/etPhone"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Phone"
+                android:inputType="phone"
+                android:padding="14dp"
+                android:background="@drawable/edittext_bg"
+                android:textColor="#212121"
+                android:textColorHint="#999999"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="sans-serif" />
+
+            <!-- Date of Birth & Gender Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2"
+                android:layout_marginBottom="16dp">
+
+                <EditText
+                    android:id="@+id/etDob"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:hint="DD/MM/YYYY"
+                    android:focusable="false"
+                    android:padding="14dp"
+                    android:background="@drawable/edittext_bg"
+                    android:textColor="#212121"
+                    android:textColorHint="#999999"
+                    android:layout_marginEnd="12dp"
+                    android:fontFamily="sans-serif" />
+
+                <Spinner
+                    android:id="@+id/spGender"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/spinner_bg" />
+            </LinearLayout>
+
+            <!-- Age Group -->
+            <Spinner
+                android:id="@+id/spAgeGroup"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/spinner_bg"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Upload Aadhar -->
+            <EditText
+                android:id="@+id/etAadhar"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Upload Aadhar"
+                android:focusable="false"
+                android:clickable="true"
+                android:padding="14dp"
+                android:background="@drawable/edittext_bg"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="sans-serif" />
+
+            <ImageView
+                android:id="@+id/ivAadharPreview"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                android:layout_marginBottom="16dp"
+                android:background="#EEE"
+                android:contentDescription="Aadhar Preview" />
+
+            <!-- Sport -->
+            <Spinner
+                android:id="@+id/spSport"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/spinner_bg"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Session -->
+            <Spinner
+                android:id="@+id/spSession"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/spinner_bg"
+                android:layout_marginBottom="16dp" />
+
+
+
+            <!-- Guardian Details Label -->
+            <TextView
+                android:text="Guardian Details"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="#212121"
+                android:layout_marginBottom="16dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium" />
+
+            <EditText
+                android:id="@+id/etGuardianName"
+                android:hint="Full Name"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:padding="14dp"
+                android:background="@drawable/edittext_bg"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="sans-serif" />
+
+            <EditText
+                android:id="@+id/etGuardianPhone"
+                android:hint="Phone"
+                android:inputType="phone"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:padding="14dp"
+                android:background="@drawable/edittext_bg"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="sans-serif" />
+
+            <EditText
+                android:id="@+id/etGuardianEmail"
+                android:hint="Email"
+                android:inputType="textEmailAddress"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:padding="14dp"
+                android:background="@drawable/edittext_bg"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="sans-serif" />
+
+            <Spinner
+                android:id="@+id/spRelation"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/spinner_bg"
+                android:layout_marginBottom="16dp" />
+
+            <EditText
+                android:id="@+id/etAddress"
+                android:hint="Address"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:padding="14dp"
+                android:background="@drawable/edittext_bg"
+                android:layout_marginBottom="24dp"
+                android:gravity="top"
+                android:fontFamily="sans-serif" />
+
+            <!-- Fees Details Label -->
+            <TextView
+                android:text="Fees Details"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="#212121"
+                android:layout_marginBottom="16dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium" />
+
+            <EditText
+                android:id="@+id/etTotalFees"
+                android:hint="Total Fees"
+                android:inputType="number"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:padding="14dp"
+                android:background="@drawable/edittext_bg"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="sans-serif" />
+
+            <Spinner
+                android:id="@+id/spFeeType"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/spinner_bg"
+                android:layout_marginBottom="16dp" />
+
+            <EditText
+                android:id="@+id/etPaidFees"
+                android:hint="Paid Fees"
+                android:inputType="number"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:padding="14dp"
+                android:background="@drawable/edittext_bg"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="sans-serif" />
+
+            <EditText
+                android:id="@+id/etRemainingFees"
+                android:hint="Remaining Fees"
+                android:enabled="false"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:padding="14dp"
+                android:background="@drawable/edittext_bg"
+                android:layout_marginBottom="28dp"
+                android:fontFamily="sans-serif" />
+
+            <!-- Buttons Row -->
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="2">
+
+                <Button
+                    android:id="@+id/btnCancel"
+                    android:text="Cancel"
+                    android:layout_weight="1"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:backgroundTint="#CCCCCC"
+                    android:textColor="#000000"
+                    android:fontFamily="sans-serif" />
+
+                <Button
+                    android:id="@+id/btnAddPlayer"
+                    android:text="Add Player"
+                    android:layout_weight="1"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="8dp"
+                    android:backgroundTint="@color/colorPrimary"
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="sans-serif" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

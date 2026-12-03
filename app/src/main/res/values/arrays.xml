@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="session_times">
+        <item>Session (7:00 am to 9:00 am)</item>
+        <item>Session (9:00 am to 11:00 am)</item>
+        <item>Session (11:00 am to 1:00 pm)</item>
+        <item>Session (2:00 pm to 4:00 pm)</item>
+        <item>Session (4:00 pm to 6:00 pm)</item>
+    </string-array>
+
+    <string-array name="age_group_options">
+        <item>Under 10</item>
+        <item>Under 12</item>
+        <item>Under 14</item>
+        <item>Under 16</item>
+        <item>Under 18</item>
+        <item>Above 18</item>
+    </string-array>
+
+    <string-array name="relationship_options">
+        <item>Father</item>
+        <item>Mother</item>
+        <item>Guardian</item>
+        <item>Brother</item>
+        <item>Sister</item>
+    </string-array>
+
+    <string-array name="fees_type_options">
+        <item>Monthly</item>
+        <item>Quarterly</item>
+        <item>Yearly</item>
+    </string-array>
+
+    <!-- Sport -->
+    <string-array name="sport_options">
+        <item>Cricket</item>
+        <item>Football</item>
+    </string-array>
+
+    <!-- Session -->
+    <string-array name="session_options">
+        <item>Morning</item>
+        <item>Evening</item>
+        <item>Night</item>
+    </string-array>
+
+    <!-- Age Group -->
+    <string-array name="gender_options">
+        <item>Under 12</item>
+        <item>Under 14</item>
+        <item>Under 16</item>
+        <item>Under 18</item>
+        <item>Adult</item>
+    </string-array>
+
+    <string-array name="months">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+</resources>

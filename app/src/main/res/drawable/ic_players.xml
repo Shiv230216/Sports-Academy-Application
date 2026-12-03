@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Back person (smaller, behind) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M16,10a2,2 0 1,0 0,-4a2,2 0 0,0 0,4z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M16,11c-1.5,0 -3,0.5 -3,1.5v1.5h6v-1.5c0,-1 -1.5,-1.5 -3,-1.5z"/>
+
+    <!-- Front person (main) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M8,12a3,3 0 1,0 0,-6a3,3 0 0,0 0,6z"/>
+    <path
+        android:fillColor="#000000"
+        android:pathData="M8,13c-2,0 -5,1 -5,3v1h10v-1c0,-2 -3,-3 -5,-3z"/>
+</vector>

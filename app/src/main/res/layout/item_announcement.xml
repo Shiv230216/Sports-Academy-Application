@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="#FDFAF9"
+    app:strokeWidth="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="14dp">
+
+        <!-- Compact icon badge -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/icon_badge"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#FFF4ED"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/announcement_icon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_announcement"
+                app:tint="#C1440E" />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Title - compact -->
+        <TextView
+            android:id="@+id/announcement_content"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:textColor="#1C1C1E"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:ellipsize="end"
+            app:layout_constraintEnd_toStartOf="@id/delete_icon"
+            app:layout_constraintStart_toEndOf="@id/icon_badge"
+            app:layout_constraintTop_toTopOf="@id/icon_badge"
+            tools:text="Important Update: Sports Training" />
+
+        <!-- Timestamp - compact -->
+        <TextView
+            android:id="@+id/announcement_timestamp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#8A8A8A"
+            android:textSize="11sp"
+            android:fontFamily="sans-serif"
+            app:layout_constraintEnd_toEndOf="@id/announcement_content"
+            app:layout_constraintStart_toStartOf="@id/announcement_content"
+            app:layout_constraintTop_toBottomOf="@id/announcement_content"
+            tools:text="25 Dec 2023" />
+
+        <!-- Delete icon - compact -->
+        <ImageView
+            android:id="@+id/delete_icon"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:padding="8dp"
+            android:src="@drawable/ic_delete"
+            app:tint="#C1440E"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Description - compact -->
+        <TextView
+            android:id="@+id/announcement_description"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="#5A5A5A"
+            android:textSize="13sp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:lineSpacingExtra="2dp"
+            android:fontFamily="sans-serif"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/icon_badge"
+            app:layout_constraintTop_toBottomOf="@id/icon_badge"
+            tools:text="This is a brief summary of the announcement details to give users a quick idea." />
+
+        <!-- Image container - compact -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_announcement_image"
+            android:layout_width="0dp"
+            android:layout_height="160dp"
+            android:layout_marginTop="10dp"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="0dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/icon_badge"
+            app:layout_constraintTop_toBottomOf="@id/announcement_description">
+
+            <ImageView
+                android:id="@+id/announcement_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                android:background="#F5F0EB" />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Hidden left accent for compatibility -->
+        <View
+            android:id="@+id/left_accent"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

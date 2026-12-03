@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="#F5F0EB">
+
+    <!-- Header - Carbon Black -->
+    <FrameLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:background="#1C1C1E"
+        android:elevation="4dp">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="10dp"
+            android:src="@drawable/ic_arrow_left"
+            android:tint="@color/white"
+            android:padding="8dp"
+            tools:ignore="ContentDescription,UseAppTint" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="60dp"
+            android:text="Edit Performance"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium" />
+
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/header"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:id="@+id/performanceContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Cricket Performance Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardCricket"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="20dp">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            app:cardCornerRadius="10dp"
+                            app:cardElevation="0dp"
+                            app:cardBackgroundColor="#FFF4ED"
+                            android:layout_marginEnd="12dp">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/player"
+                                app:tint="#C1440E"
+                                android:visibility="visible"
+                                tools:ignore="ContentDescription" />
+                        </androidx.cardview.widget.CardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Cricket — Overall"
+                            android:textColor="#1C1C1E"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:fontFamily="sans-serif-medium" />
+                    </LinearLayout>
+
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp">
+                        <TextView android:id="@+id/lblBatting" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Batting" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="14sp"/>
+                        <TextView android:id="@+id/txtBatting" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="82%" android:textColor="#2E7D32" android:textStyle="bold" android:textSize="14sp"/>
+                        <SeekBar android:id="@+id/progBatting" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/lblBatting" android:layout_marginTop="10dp" android:minHeight="12dp" android:maxHeight="12dp" android:progressDrawable="@drawable/custom_seekbar_bg" android:thumb="@drawable/custom_seekbar_thumb" android:splitTrack="false" android:max="100" android:progress="82"/>
+                    </RelativeLayout>
+
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp">
+                        <TextView android:id="@+id/lblBowling" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bowling" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="14sp"/>
+                        <TextView android:id="@+id/txtBowling" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="71%" android:textColor="#FF9800" android:textStyle="bold" android:textSize="14sp"/>
+                        <SeekBar android:id="@+id/progBowling" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/lblBowling" android:layout_marginTop="10dp" android:minHeight="12dp" android:maxHeight="12dp" android:progressDrawable="@drawable/custom_seekbar_bg" android:thumb="@drawable/custom_seekbar_thumb" android:splitTrack="false" android:max="100" android:progress="71"/>
+                    </RelativeLayout>
+
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp">
+                        <TextView android:id="@+id/lblFielding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fielding" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="14sp"/>
+                        <TextView android:id="@+id/txtFielding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="76%" android:textColor="#2E7D32" android:textStyle="bold" android:textSize="14sp"/>
+                        <SeekBar android:id="@+id/progFielding" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/lblFielding" android:layout_marginTop="10dp" android:minHeight="12dp" android:maxHeight="12dp" android:progressDrawable="@drawable/custom_seekbar_bg" android:thumb="@drawable/custom_seekbar_thumb" android:splitTrack="false" android:max="100" android:progress="76"/>
+                    </RelativeLayout>
+
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp">
+                        <TextView android:id="@+id/lblFitness" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Fitness" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="14sp"/>
+                        <TextView android:id="@+id/txtFitness" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="80%" android:textColor="#2E7D32" android:textStyle="bold" android:textSize="14sp"/>
+                        <SeekBar android:id="@+id/progFitness" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/lblFitness" android:layout_marginTop="10dp" android:minHeight="12dp" android:maxHeight="12dp" android:progressDrawable="@drawable/custom_seekbar_bg" android:thumb="@drawable/custom_seekbar_thumb" android:splitTrack="false" android:max="100" android:progress="80"/>
+                    </RelativeLayout>
+
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <TextView android:id="@+id/lblDiscipline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Discipline" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="14sp"/>
+                        <TextView android:id="@+id/txtDiscipline" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="85%" android:textColor="#2E7D32" android:textStyle="bold" android:textSize="14sp"/>
+                        <SeekBar android:id="@+id/progDiscipline" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/lblDiscipline" android:layout_marginTop="10dp" android:minHeight="12dp" android:maxHeight="12dp" android:progressDrawable="@drawable/custom_seekbar_bg" android:thumb="@drawable/custom_seekbar_thumb" android:splitTrack="false" android:max="100" android:progress="85"/>
+                    </RelativeLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Football Performance Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardFootball"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF"
+                android:visibility="gone"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="20dp">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            app:cardCornerRadius="10dp"
+                            app:cardElevation="0dp"
+                            app:cardBackgroundColor="#FFF4ED"
+                            android:layout_marginEnd="12dp">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_player"
+                                app:tint="#C1440E"
+                                tools:ignore="ContentDescription" />
+                        </androidx.cardview.widget.CardView>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Football — Overall"
+                            android:textColor="#1C1C1E"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:fontFamily="sans-serif-medium" />
+                    </LinearLayout>
+
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp">
+                        <TextView android:id="@+id/lblDefense" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Defense" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="14sp"/>
+                        <TextView android:id="@+id/txtDefense" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="75%" android:textColor="#3B82F6" android:textStyle="bold" android:textSize="14sp"/>
+                        <SeekBar android:id="@+id/progDefense" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/lblDefense" android:layout_marginTop="10dp" android:minHeight="12dp" android:maxHeight="12dp" android:progressDrawable="@drawable/custom_seekbar_bg" android:thumb="@drawable/custom_seekbar_thumb" android:splitTrack="false" android:max="100" android:progress="75"/>
+                    </RelativeLayout>
+
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp">
+                        <TextView android:id="@+id/lblStamina" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Stamina" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="14sp"/>
+                        <TextView android:id="@+id/txtStamina" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="80%" android:textColor="#2E7D32" android:textStyle="bold" android:textSize="14sp"/>
+                        <SeekBar android:id="@+id/progStamina" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/lblStamina" android:layout_marginTop="10dp" android:minHeight="12dp" android:maxHeight="12dp" android:progressDrawable="@drawable/custom_seekbar_bg" android:thumb="@drawable/custom_seekbar_thumb" android:splitTrack="false" android:max="100" android:progress="80"/>
+                    </RelativeLayout>
+
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp">
+                        <TextView android:id="@+id/lblShooting" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Shooting" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="14sp"/>
+                        <TextView android:id="@+id/txtShooting" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="68%" android:textColor="#C62828" android:textStyle="bold" android:textSize="14sp"/>
+                        <SeekBar android:id="@+id/progShooting" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/lblShooting" android:layout_marginTop="10dp" android:minHeight="12dp" android:maxHeight="12dp" android:progressDrawable="@drawable/custom_seekbar_bg" android:thumb="@drawable/custom_seekbar_thumb" android:splitTrack="false" android:max="100" android:progress="68"/>
+                    </RelativeLayout>
+
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp">
+                        <TextView android:id="@+id/lblPassing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Passing" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="14sp"/>
+                        <TextView android:id="@+id/txtPassing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="72%" android:textColor="#FF9800" android:textStyle="bold" android:textSize="14sp"/>
+                        <SeekBar android:id="@+id/progPassing" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/lblPassing" android:layout_marginTop="10dp" android:minHeight="12dp" android:maxHeight="12dp" android:progressDrawable="@drawable/custom_seekbar_bg" android:thumb="@drawable/custom_seekbar_thumb" android:splitTrack="false" android:max="100" android:progress="72"/>
+                    </RelativeLayout>
+
+                    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <TextView android:id="@+id/lblDrilling" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Drilling" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="14sp"/>
+                        <TextView android:id="@+id/txtDrilling" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true" android:text="78%" android:textColor="#2E7D32" android:textStyle="bold" android:textSize="14sp"/>
+                        <SeekBar android:id="@+id/progDrilling" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/lblDrilling" android:layout_marginTop="10dp" android:minHeight="12dp" android:maxHeight="12dp" android:progressDrawable="@drawable/custom_seekbar_bg" android:thumb="@drawable/custom_seekbar_thumb" android:splitTrack="false" android:max="100" android:progress="78"/>
+                    </RelativeLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Save Button - Terracotta -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSave"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Save"
+                android:textAllCaps="false"
+                android:backgroundTint="#C1440E"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"
+                app:cornerRadius="12dp" />
+
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

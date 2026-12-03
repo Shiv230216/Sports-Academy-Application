@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0EB"
+    >
+
+    <!-- Top Toolbar Header -->
+    <FrameLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="70dp"
+        android:background="#1C1C1E"
+        android:elevation="8dp"
+        android:fitsSystemWindows="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp"
+                android:src="@drawable/ic_arrow_left"
+                app:tint="@color/white"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:text="Mark Attendance"
+                android:textColor="@color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+
+            <!-- Date Indicator -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#40FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp">
+                <TextView
+                    android:id="@+id/tvSelectedDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="19 Dec 2025"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Top Summary & Control Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/header"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginVertical="10dp"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="3dp"
+        app:cardBackgroundColor="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- Compact Session Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Session"
+                    android:textColor="#4A5568"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:layout_marginEnd="12dp" />
+
+                <Spinner
+                    android:id="@+id/spSession"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_edittext"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="2dp"
+                    android:spinnerMode="dropdown"
+                    android:popupBackground="#FFFFFF" />
+            </LinearLayout>
+
+            <!-- Age Group Filter (Chips) -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                android:clipToPadding="false">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:text="All"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/bg_chip_selected"
+                        android:textColor="#FFFFFF"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:clickable="true"
+                        android:focusable="true"/>
+
+                    <TextView
+                        android:id="@+id/btnU10"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:text="U-10"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/bg_chip_selected_white"
+                        android:textColor="@color/black"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:clickable="true"
+                        android:focusable="true"/>
+
+                    <TextView
+                        android:id="@+id/btnU12"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:text="U-12"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/bg_chip_selected_white"
+                        android:textColor="@color/black"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:clickable="true"
+                        android:focusable="true"/>
+
+                    <TextView
+                        android:id="@+id/btnU14"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:text="U-14"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/bg_chip_selected_white"
+                        android:textColor="@color/black"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:clickable="true"
+                        android:focusable="true"/>
+
+                    <TextView
+                        android:id="@+id/btnU16"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:text="U-16"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/bg_chip_selected_white"
+                        android:textColor="@color/black"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:clickable="true"
+                        android:focusable="true"/>
+
+                    <TextView
+                        android:id="@+id/btnU19"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:text="U-19"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/bg_chip_selected_white"
+                        android:textColor="@color/black"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:clickable="true"
+                        android:focusable="true"/>
+
+                    <TextView
+                        android:id="@+id/btnOpen"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:text="Senior"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:background="@drawable/bg_chip_selected_white"
+                        android:textColor="@color/black"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:clickable="true"
+                        android:focusable="true"/>
+
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:weightSum="10">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnResetAttendance"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="4.5"
+                    android:text="Reset All"
+                    android:textSize="12sp"
+                    android:padding="0dp"
+                    android:textAllCaps="false"
+                    android:textColor="#718096"
+                    app:strokeColor="#CBD5E0"
+                    app:cornerRadius="10dp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSetHoliday"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="4.5"
+                    android:text="Holiday"
+                    android:textSize="12sp"
+                    android:padding="0dp"
+                    android:textAllCaps="false"
+                    android:backgroundTint="#F56565"
+                    app:cornerRadius="10dp" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Main List Container -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMarkAttendance"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/cardControls"
+        android:layout_above="@id/layout_bottom"
+        android:paddingHorizontal="12dp"
+        android:clipToPadding="false"
+        tools:listitem="@layout/item_mark_attendance" />
+
+    <!-- Bottom Action Bar -->
+    <LinearLayout
+        android:id="@+id/layout_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@color/white"
+        android:padding="14dp"
+        android:elevation="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveAttendance"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Confirm Attendance"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:backgroundTint="#C1440E"
+            app:cornerRadius="16dp"
+            app:elevation="4dp" />
+    </LinearLayout>
+
+</RelativeLayout>

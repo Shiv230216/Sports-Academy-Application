@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Playerss Activity - Matching Design System
+    Design System: Warm Ivory Background + Carbon Black Header + Terracotta Accents
+-->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F0EB">
+
+    <!-- Header - Carbon Black -->
+    <FrameLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:background="#1C1C1E"
+        android:elevation="4dp">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="10dp"
+            android:src="@drawable/ic_arrow_back"
+            android:tint="@color/white"
+            android:padding="8dp"
+            tools:ignore="ContentDescription,UseAppTint" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="60dp"
+            android:text="Player Profile"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium" />
+
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/header"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Profile Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#F6F4F3"
+                android:layout_marginBottom="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:id="@+id/imgProfile"
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        android:layout_marginEnd="14dp"
+                        android:src="@drawable/ic_profile"
+                        android:scaleType="centerCrop"
+                        android:background="@drawable/bg_profile_circle"
+                        android:padding="2dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Arjun Sharma"
+                            android:textColor="#1C1C1E"
+                            android:textStyle="bold"
+                            android:textSize="17sp"
+                            android:fontFamily="sans-serif-medium" />
+
+                        <TextView
+                            android:id="@+id/txtAgeCategory"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Age: 17    U-18"
+                            android:textColor="#8A8A8A"
+                            android:textSize="13sp"
+                            android:layout_marginTop="2dp" />
+
+                        <TextView
+                            android:id="@+id/txtStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Active"
+                            android:textColor="#2E7D32"
+                            android:textStyle="bold"
+                            android:textSize="13sp"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Performance Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FDF9F8"
+                android:layout_marginBottom="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Performance"
+                            android:textColor="#1C1C1E"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:fontFamily="sans-serif-medium" />
+
+                        <ImageView
+                            android:id="@+id/ic_edit"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_edit"
+                            android:tint="#C1440E"
+                            tools:ignore="UseAppTint" />
+                    </LinearLayout>
+
+                    <!-- Cricket Stats Row 1 -->
+                    <LinearLayout
+                        android:id="@+id/layoutCricketStats1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="4dp">
+
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_stat_box" android:padding="8dp" android:layout_marginEnd="8dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Batting Avg" android:textColor="#8A8A8A" android:textSize="12sp" />
+                            <TextView android:id="@+id/txtBatting" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="82%" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="15sp" />
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_stat_box" android:padding="8dp" android:layout_marginEnd="8dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bowling Avg" android:textColor="#8A8A8A" android:textSize="12sp" />
+                            <TextView android:id="@+id/txtBowling" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="78%" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="15sp" />
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_stat_box" android:padding="8dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Fielding" android:textColor="#8A8A8A" android:textSize="12sp" />
+                            <TextView android:id="@+id/txtFielding" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="85%" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="15sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Cricket Stats Row 2 -->
+                    <LinearLayout
+                        android:id="@+id/layoutCricketStats2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="10dp">
+
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_stat_box" android:padding="8dp" android:layout_marginEnd="8dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Fitness" android:textColor="#8A8A8A" android:textSize="12sp" />
+                            <TextView android:id="@+id/txtFitness" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="80%" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="15sp" />
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_stat_box" android:padding="8dp" android:layout_marginEnd="8dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Discipline" android:textColor="#8A8A8A" android:textSize="12sp" />
+                            <TextView android:id="@+id/txtDiscipline" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="85%" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="15sp" />
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp" />
+                    </LinearLayout>
+
+                    <!-- Football Stats Row 1 - GONE -->
+                    <LinearLayout android:id="@+id/layoutFootballStats1" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp" android:visibility="gone">
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_stat_box" android:padding="8dp" android:layout_marginEnd="8dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Defense" android:textColor="#8A8A8A" android:textSize="12sp" />
+                            <TextView android:id="@+id/txtDefense" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="-" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="15sp" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_stat_box" android:padding="8dp" android:layout_marginEnd="8dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Stamina" android:textColor="#8A8A8A" android:textSize="12sp" />
+                            <TextView android:id="@+id/txtStamina" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="-" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="15sp" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_stat_box" android:padding="8dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Shooting" android:textColor="#8A8A8A" android:textSize="12sp" />
+                            <TextView android:id="@+id/txtShooting" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="-" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="15sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Football Stats Row 2 - GONE -->
+                    <LinearLayout android:id="@+id/layoutFootballStats2" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp" android:visibility="gone">
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_stat_box" android:padding="8dp" android:layout_marginEnd="8dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Passing" android:textColor="#8A8A8A" android:textSize="12sp" />
+                            <TextView android:id="@+id/txtPassing" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="-" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="15sp" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_stat_box" android:padding="8dp" android:layout_marginEnd="8dp">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Drilling" android:textColor="#8A8A8A" android:textSize="12sp" />
+                            <TextView android:id="@+id/txtDrilling" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="-" android:textColor="#1C1C1E" android:textStyle="bold" android:textSize="15sp" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Attendance Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FDF9F8">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            app:cardCornerRadius="10dp"
+                            app:cardElevation="0dp"
+                            app:cardBackgroundColor="#FFF4ED"
+                            android:layout_marginEnd="10dp">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_calendar"
+                                app:tint="#C1440E"
+                                tools:ignore="UseAppTint,ContentDescription" />
+                        </androidx.cardview.widget.CardView>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Attendance"
+                            android:textStyle="bold"
+                            android:textSize="15sp"
+                            android:textColor="#1C1C1E"
+                            android:fontFamily="sans-serif-medium" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/txtAttendance"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="92% this month"
+                        android:textColor="#C1440E"
+                        android:textStyle="bold"
+                        android:textSize="15sp" />
+
+                    <ProgressBar
+                        android:id="@+id/progressAttendance"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:progress="92"
+                        android:progressTint="#C1440E"
+                        android:backgroundTint="#E0E0E0"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

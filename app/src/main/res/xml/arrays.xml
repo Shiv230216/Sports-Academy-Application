@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="sports_array">
+        <item>Cricket</item>
+        <item>Football</item>
+        <item>Basketball</item>
+        <item>Tennis</item>
+        <item>Swimming</item>
+    </string-array>
+    <string-array name="session_types">
+        <item>Individual</item>
+        <item>Group</item>
+        <item>Mixed</item>
+    </string-array>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Present -->
+    <item android:state_selected="true" android:drawable="@drawable/bg_calendar_day_present" />
+    <item android:state_activated="true" android:drawable="@drawable/bg_calendar_day_present" />
+    
+    <!-- Default state -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+</selector>

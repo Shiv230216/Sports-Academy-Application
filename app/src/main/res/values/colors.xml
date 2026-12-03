@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="colorPrimary">#04447E</color>
+    <color name="colorPrimaryDark">#542A5B</color>
+    <color name="colorAccent">#007BFF</color>
+
+
+    <color name="background_screen">#F4F4F4</color>
+    <color name="grey_light">#E0E0E0</color>
+    <color name="grey_light_200">#EEEEEE</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="bg_blue">#1B2140</color>
+    <color name="button_bg">#FFFFFF</color>
+    <color name="text_color">#FFFFFF</color>
+    <color name="dot_inactive">#80FFFFFF</color>
+    <color name="blue">#56BBE7</color>
+    <color name="dot_active">#FFFFFF</color>
+    <color name="grey">#9AFFFBFB</color>
+    <color name="light_grey">#D3FFFFFF</color>
+
+    <color name="green_active">#28A745</color>
+    <color name="grey_inactive">#6C757D</color>
+
+    <color name="chip_selected_background">#007BFF</color>
+    <color name="chip_default_background">#E0E0E0</color>
+    <color name="chip_selected_text">#FFFFFF</color>
+    <color name="chip_default_text">#000000</color>
+
+    <color name="input_background_light">#F0F0F0</color>
+
+    <color name="status_approved_bg">#E5F5E5</color>
+    <color name="status_approved_fg">#228B22</color>
+    <color name="status_pending_bg">#FFF8E5</color>
+    <color name="status_pending_fg">#FB8C00</color>
+    <color name="status_rejected_bg">#FBE5E5</color>
+    <color name="status_rejected_fg">#162061</color>
+    <color name="card_default_background">#FFFFFF</color>
+
+    <color name="green_dark">#13625A</color>
+    <color name="orange">#FFA500</color>
+    <color name="red">#FF4444</color>
+
+    <color name="blue_600">#1976D2</color>
+    <color name="grey_200">#F5F5F5</color>
+
+    <color name="blue_700">#1976D2</color>
+    <color name="light_gray">#F5F5F5</color>
+    <color name="green_200">#E8F5E9</color>
+
+    <color name="green_700">#388E3C</color>
+    <color name="orange_700">#F57C00</color>
+    <color name="red_700">#D32F2F</color>
+    <color name="gray">#9E9E9E</color>
+
+    <color name="red_50">#FFEBEE</color>
+    <color name="bg_chip_selected">#56BBE7</color>
+
+
+    <color name="primary_color">#04447E</color>
+    <color name="primary_dark_color">#033664</color>
+    <color name="secondary_color">#04447E</color>
+    <color name="surface_color">#FFFFFF</color>
+
+    <!-- Semantic colors used in fragment_home and other layouts -->
+    <color name="colorPrimaryLight">#3D7EBF</color>
+    <color name="colorSecondary">#2A9D6F</color>
+    <color name="colorSuccess">#2A9D6F</color>
+    <color name="colorSuccessBg">#E8F5EE</color>
+    <color name="colorWarning">#F57C00</color>
+    <color name="colorWarningBg">#FFF3E0</color>
+    <color name="colorError">#C1440E</color>
+    <color name="colorErrorBg">#FDECEA</color>
+    <color name="text_primary">#1C1C1E</color>
+    <color name="text_secondary">#8A8A8E</color>
+    <color name="gray_50">#F5F0EB</color>
+    <color name="divider">#E8E2DA</color>
+</resources>

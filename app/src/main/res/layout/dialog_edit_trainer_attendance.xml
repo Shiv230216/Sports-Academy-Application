@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#FFFFFF"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Regular Sessions"
+            android:textStyle="bold"
+            android:textColor="#1C1C1E"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/cbMorning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#1C1C1E"
+            android:buttonTint="#C1440E"
+            android:text="Morning Session" />
+
+        <CheckBox
+            android:id="@+id/cbEvening"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#1C1C1E"
+            android:buttonTint="#C1440E"
+            android:text="Evening Session" />
+
+        <CheckBox
+            android:id="@+id/cbNight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#1C1C1E"
+            android:buttonTint="#C1440E"
+            android:text="Night Session" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#F0EAE2"
+            android:layout_marginVertical="12dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Extra Duties (Select Multiple)"
+            android:textStyle="bold"
+            android:textColor="#1C1C1E"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+
+        <CheckBox
+            android:id="@+id/cbHalfCoach"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#1C1C1E"
+            android:buttonTint="#C1440E"
+            android:text="Half Day Coach" />
+
+        <CheckBox
+            android:id="@+id/cbFullCoach"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#1C1C1E"
+            android:buttonTint="#C1440E"
+            android:text="Full Day Coach" />
+
+        <CheckBox
+            android:id="@+id/cbHalfUmpire"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#1C1C1E"
+            android:buttonTint="#C1440E"
+            android:text="Half Day Umpire" />
+
+        <CheckBox
+            android:id="@+id/cbFullUmpire"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#1C1C1E"
+            android:buttonTint="#C1440E"
+            android:text="Full Day Umpire" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#F0EAE2"
+            android:layout_marginVertical="12dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Status"
+            android:textStyle="bold"
+            android:textColor="#1C1C1E"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/>
+
+        <RadioGroup
+            android:id="@+id/rgStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/rbNone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#1C1C1E"
+                android:buttonTint="#C1440E"
+                android:text="Normal Working Day" />
+
+            <RadioButton
+                android:id="@+id/rbHoliday"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#1C1C1E"
+                android:buttonTint="#C1440E"
+                android:text="Holiday" />
+
+            <RadioButton
+                android:id="@+id/rbAbsent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#1C1C1E"
+                android:buttonTint="#C1440E"
+                android:text="Absent" />
+        </RadioGroup>
+
+    </LinearLayout>
+</ScrollView>

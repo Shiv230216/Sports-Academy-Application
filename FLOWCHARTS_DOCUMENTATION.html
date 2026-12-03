@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Academy App - Complete Flowcharts Documentation</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .toc {
+            background: #f5f5f5;
+            padding: 30px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .toc h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .toc-item {
+            background: white;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .toc-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .toc-item a {
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .flowchart-section {
+            padding: 40px;
+            border-bottom: 2px solid #eee;
+            display: none;
+        }
+
+        .flowchart-section.active {
+            display: block;
+        }
+
+        .flowchart-section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .flowchart-section .icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+        }
+
+        .flowchart-description {
+            background: #f9f9f9;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            margin: 20px 0;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .flow-details {
+            background: #f5f5f5;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .flow-details h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .flow-details ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .flow-details li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .flow-details li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #f5f5f5;
+            border-top: 2px solid #eee;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        .page-counter {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .key-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .feature-box strong {
+            display: block;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .breadcrumb {
+            background: #f5f5f5;
+            padding: 15px 40px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .comparison-card {
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .comparison-card h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .comparison-card ul {
+            list-style-position: inside;
+            color: #555;
+        }
+
+        .comparison-card li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .flowchart-section {
+                padding: 20px;
+            }
+
+            .mermaid {
+                padding: 10px;
+            }
+        }
+
+        .print-button {
+            background: #28a745;
+            margin-left: 10px;
+        }
+
+        .print-button:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚽ Sports Academy App</h1>
+            <p>Complete Flowcharts & System Documentation</p>
+        </header>
+
+        <div class="toc">
+            <h2>📋 Quick Navigation</h2>
+            <div class="toc-grid">
+                <div class="toc-item">
+                    <a onclick="showSection(1)">🔐 Authentication & Registration</a>
+                </div>
+                <div class="toc-item">
+                    <a onclick="showSection(2)">🏠 Main App Flow</a>
+                </div>
+                <div class="toc-item">
+                    <a onclick="showSection(3)">🏃 Coach Dashboard</a>
+                </div>
+                <div class="toc-item">
+                    <a onclick="showSection(4)">👤 Student Dashboard</a>
+                </div>
+                <div class="toc-item">
+                    <a onclick="showSection(5)">💰 Financial Management</a>
+                </div>
+                <div class="toc-item">
+                    <a onclick="showSection(6)">🔧 Admin & Management</a>
+                </div>
+                <div class="toc-item">
+                    <a onclick="showSection(7)">📋 Attendance & Performance</a>
+                </div>
+                <div class="toc-item">
+                    <a onclick="showSection(8)">🗄️ Database Structure</a>
+                </div>
+                <div class="toc-item">
+                    <a onclick="showSection(9)">🔔 Notifications Flow</a>
+                </div>
+                <div class="toc-item">
+                    <a onclick="showSection(10)">🏗️ System Architecture</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Authentication -->
+        <div class="flowchart-section active" id="section-1">
+            <h2><span class="icon">🔐</span>Authentication & Registration Flow</h2>
+            <div class="flowchart-description">
+                <strong>Overview:</strong> This flowchart demonstrates the complete authentication system including login, signup, and password recovery flows. Users can select their role (Admin, Coach, Trainer, or Student) and authenticate with email/phone and password.
+            </div>
+            <div class="mermaid">
+graph TD
+    AuthFlow["🔐 Authentication & Registration Flow"]
+    
+    AuthFlow --> LoginFlow["Login Flow<br/>LoginActivity"]
+    LoginFlow --> LaunchApp["App Launches"]
+    LaunchApp --> CheckSession["Check Existing Session<br/>SharedPreferences"]
+    CheckSession -->|Session Found| DirectDash["Skip Login<br/>Go Direct to Dashboard"]
+    CheckSession -->|No Session| ShowLogin["Show Login Screen"]
+    
+    ShowLogin --> SelectRole["Select Role<br/>- Admin<br/>- Coach<br/>- Trainer<br/>- Student/Player"]
+    SelectRole --> EnterCreds["Enter Credentials<br/>- Email/Phone<br/>- Password"]
+    EnterCreds --> ValidateCreds["Validate Input<br/>- Email format<br/>- Phone format"]
+    ValidateCreds -->|Invalid Format| CredError["Show Error<br/>Correct Input"]
+    CredError --> EnterCreds
+    
+    ValidateCreds -->|Valid Format| QueryDB["Query Firebase<br/>Check User Nodes"]
+    QueryDB --> CheckAdmin["Check admin_users<br/>if Admin Role"]
+    CheckAdmin -->|Found| AdminAuth["Validate Password<br/>Match Check"]
+    AdminAuth -->|Match| AdminLogin["✓ Admin Login<br/>Successful"]
+    AdminAuth -->|Mismatch| AuthError["❌ Login Failed<br/>Wrong Password"]
+    
+    CheckAdmin -->|Not Found| CheckCoach["Check coaches"]
+    CheckCoach -->|Found| CoachAuth["Validate Password"]
+    CoachAuth -->|Match| CoachLogin["✓ Coach Login<br/>Successful"]
+    CoachAuth -->|Mismatch| AuthError
+    
+    CheckCoach -->|Not Found| CheckTrainer["Check trainers"]
+    CheckTrainer -->|Found| TrainerAuth["Validate Password"]
+    TrainerAuth -->|Match| TrainerLogin["✓ Trainer Login<br/>Successful"]
+    TrainerAuth -->|Mismatch| AuthError
+    
+    CheckTrainer -->|Not Found| CheckStudent["Check players<br/>By Email/Phone"]
+    CheckStudent -->|Found| StudentAuth["Validate Password"]
+    StudentAuth -->|Match| StudentLogin["✓ Student Login<br/>Successful"]
+    StudentAuth -->|Mismatch| AuthError
+    
+    CheckStudent -->|Not Found| NoUser["❌ User Not Found"]
+    NoUser --> SignUpOffer["Offer Sign Up<br/>Navigate to SignUp"]
+    
+    AuthError --> ShowError["Display Error<br/>Retry Option"]
+    ShowError --> EnterCreds
+    
+    AdminLogin --> SaveSession1["Save Session<br/>SharedPreferences<br/>- userId<br/>- academyId<br/>- role<br/>- email"]
+    CoachLogin --> SaveSession1
+    TrainerLogin --> SaveSession1
+    StudentLogin --> SaveSession1
+    
+    SaveSession1 --> OneSignalSync["OneSignal Sync<br/>- Login userId<br/>- Tag role"]
+    OneSignalSync --> GoDash["🏠 Go to Dashboard"]
+    
+    AuthFlow --> SignUpFlow["Sign Up Flow<br/>SignUpActivity/RegistrationPage"]
+    SignUpFlow --> SignUpForm["Sign Up Form<br/>- Full Name<br/>- Email<br/>- Phone<br/>- Role<br/>- Academy (if Coach)<br/>- Password"]
+    SignUpForm --> ValidateForm["Validate Input<br/>- No empty fields<br/>- Valid email<br/>- Valid phone<br/>- Password > 6 chars"]
+    ValidateForm -->|Invalid| FormError["Show Error<br/>Check Fields"]
+    FormError --> SignUpForm
+    
+    ValidateForm -->|Valid| CheckExist["Check if User<br/>Already Exists"]
+    CheckExist -->|Exists| ExistError["❌ User Already Registered<br/>Go to Login"]
+    ExistError --> LoginFlow
+    
+    CheckExist -->|Not Exists| CreateUser["Create New User<br/>Firebase"]
+    CreateUser --> SaveUserData["Save to Database<br/>User Details"]
+    SaveUserData --> GenUserId["Generate User ID<br/>Timestamp Based"]
+    GenUserId --> SetPassword["Set Password<br/>Encrypted"]
+    SetPassword --> SuccessSignUp["✓ Sign Up Complete<br/>Redirect to Login"]
+    SuccessSignUp --> LoginFlow
+    
+    AuthFlow --> ForgotFlow["Forgot Password<br/>ForgotPasswordActivity"]
+    ForgotFlow --> EnterEmail["Enter Email/Phone"]
+    EnterEmail --> VerifyEmail["Verify Email Exists<br/>in Database"]
+    VerifyEmail -->|Not Found| EmailNotFound["Email Not Found<br/>Try Again"]
+    EmailNotFound --> EnterEmail
+    
+    VerifyEmail -->|Found| SendReset["Send Password Reset<br/>Email/SMS"]
+    SendReset --> ResetLink["User Clicks Link<br/>Opens Reset Page"]
+    ResetLink --> NewPassword["Enter New Password"]
+    NewPassword --> UpdatePassword["Update in Firebase"]
+    UpdatePassword --> SuccessReset["✓ Password Reset<br/>Redirect to Login"]
+            </div>
+            <div class="flow-details">
+                <h3>Key Features:</h3>
+                <ul>
+                    <li>Session management with SharedPreferences for persistent login</li>
+                    <li>Role-based authentication with 4 user types</li>
+                    <li>Input validation for email and phone formats</li>
+                    <li>Firebase integration for secure password verification</li>
+                    <li>OneSignal synchronization for push notifications</li>
+                    <li>Forgot password recovery with email/SMS</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 2: Main App Flow -->
+        <div class="flowchart-section" id="section-2">
+            <h2><span class="icon">🏠</span>Main Application Entry Flow</h2>
+            <div class="flowchart-description">
+                <strong>Overview:</strong> This is the main entry flow starting from app launch. The Splash Activity displays branding, then transitions to Login. Based on role selection, users are directed to appropriate dashboards.
+            </div>
+            <div class="mermaid">
+graph TD
+    Start([App Launch]) --> Splash[Splash Screen]
+    Splash -->|1.5s delay| Login[Login Activity]
+    
+    Login --> CheckRole{Select Role?}
+    
+    CheckRole -->|Admin/Coach| CoachFlow["🏃 Coach Role Selected"]
+    CheckRole -->|Trainer| TrainerFlow["👨‍🏫 Trainer Role Selected"]
+    CheckRole -->|Player/Student| StudentFlow["👤 Student Role Selected"]
+    
+    CoachFlow --> CoachValidation["Validate Coach Credentials<br/>- Check Email<br/>- Check Phone<br/>- Check Database"]
+    CoachValidation -->|Valid| CoachSession["Save Coach Session<br/>- Academy ID<br/>- User ID<br/>- Email & Phone"]
+    CoachValidation -->|Invalid| CoachError["Show Error<br/>Suggest Sign Up"]
+    CoachError --> Login
+    
+    TrainerFlow --> TrainerValidation["Validate Trainer Credentials"]
+    TrainerValidation -->|Valid| TrainerSession["Save Trainer Session"]
+    TrainerValidation -->|Invalid| TrainerError["Show Error"]
+    TrainerError --> Login
+    
+    StudentFlow --> StudentValidation["Validate Student Credentials"]
+    StudentValidation -->|Valid| StudentSession["Save Student Session"]
+    StudentValidation -->|Invalid| StudentError["Show Error"]
+    StudentError --> Login
+    
+    CoachSession --> OneSignal1["OneSignal Tagging<br/>- Role: staff"]
+    OneSignal1 --> CoachDash["🏠 Coach Dashboard"]
+    
+    TrainerSession --> OneSignal2["OneSignal Tagging<br/>- Role: trainer"]
+    OneSignal2 --> TrainerDash["Trainer Dashboard"]
+    
+    StudentSession --> OneSignal3["OneSignal Tagging<br/>- Role: student"]
+    OneSignal3 --> StudentDash["🏠 Student Dashboard"]
+            </div>
+            <div class="flow-details">
+                <h3>Entry Points:</h3>
+                <ul>
+                    <li>SplashActivity - Animated welcome screen (1.5 seconds)</li>
+                    <li>LoginActivity - Role selection and credentials</li>
+                    <li>CoachDashboardActivity - Coach interface with 4 navigation tabs</li>
+                    <li>StudentDashboardActivity - Student interface with 5 navigation tabs</li>
+                    <li>TrainerDashboardActivity - Trainer specific interface</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 3: Coach Dashboard -->
+        <div class="flowchart-section" id="section-3">
+            <h2><span class="icon">🏃</span>Coach Dashboard Detailed Flow</h2>
+            <div class="flowchart-description">
+                <strong>Overview:</strong> Complete coach dashboard with 4 main navigation tabs: Home (stats and quick actions), Attendance (mark and view), Notifications (announcements), and Students (manage students and their data).
+            </div>
+            <div class="mermaid">
+graph TD
+    CoachDash["🏠 Coach Dashboard<br/>onCreate"] --> BottomNav["Bottom Navigation<br/>4 Tabs"]
+    
+    BottomNav --> Tab1["Home<br/>CoachHomeFragment"]
+    BottomNav --> Tab2["Attendance<br/>CoachAttendanceFragment"]
+    BottomNav --> Tab3["Notifications<br/>CoachAnnouncementsFragment"]
+    BottomNav --> Tab4["Students<br/>CoachStudentsFragment"]
+    
+    Tab1 --> Home1["Display Coach Stats<br/>- Total Students<br/>- Sessions Today<br/>- Announcements"]
+    Tab1 --> Action1["Quick Actions<br/>- Add Announcement<br/>- Mark Attendance<br/>- View Students"]
+    
+    Tab2 --> Attend1["Mark Attendance"]
+    Attend1 --> SelectSession["Select Session/Class"]
+    SelectSession --> SelectStudents["Select Students<br/>Mark Present/Absent"]
+    SelectStudents --> SubmitAttendance["Submit Attendance<br/>Save to Firebase"]
+    
+    Tab2 --> Attend2["View Attendance History"]
+    Attend2 --> ViewRecords["View Past Records<br/>Filter by Date/Class"]
+    
+    Tab3 --> Announce1["View Announcements"]
+    Announce1 --> ListAnnounce["Display All Announcements<br/>Sorted by Date"]
+    
+    Tab3 --> Announce2["Add New Announcement"]
+    Announce2 --> InputAnnounce["Enter Title & Content"]
+    InputAnnounce --> SaveAnnounce["Save to Firebase<br/>Send Push Notification"]
+    
+    Tab4 --> Students1["View All Students"]
+    Students1 --> StudentList["Display Student List<br/>- Name<br/>- Phone<br/>- Status"]
+    StudentList --> StudentDetail["Click to View Details"]
+    StudentDetail --> StudentInfo["- Performance<br/>- Attendance<br/>- Fees Status"]
+    
+    Tab4 --> Students2["Add Student"]
+    Students2 --> StudentForm["Enter Student Details<br/>- Name, Phone, Email<br/>- Batch, Sport Type"]
+    StudentForm --> SaveStudent["Save Student<br/>Generate ID<br/>Update Firebase"]
+            </div>
+            <div class="flow-details">
+                <h3>Coach Dashboard Capabilities:</h3>
+                <ul>
+                    <li><strong>Home Tab:</strong> View dashboard statistics and quick action shortcuts</li>
+                    <li><strong>Attendance Tab:</strong> Mark attendance for students and view historical records</li>
+                    <li><strong>Notifications Tab:</strong> View and create announcements for students</li>
+                    <li><strong>Students Tab:</strong> Manage student roster and view individual performance</li>
+                    <li>All data synchronized with Firebase Realtime Database</li>
+                    <li>Push notifications sent via OneSignal</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 4: Student Dashboard -->
+        <div class="flowchart-section" id="section-4">
+            <h2><span class="icon">👤</span>Student Dashboard Detailed Flow</h2>
+            <div class="flowchart-description">
+                <strong>Overview:</strong> Comprehensive student dashboard with 5 tabs covering all student activities: Home (overview), Progress (performance tracking), Attendance (view records), Fees (payment management), and Activities (notifications).
+            </div>
+            <div class="mermaid">
+graph TD
+    StudentDash["👤 Student Dashboard<br/>onCreate"] --> BottomNav["Bottom Navigation<br/>5 Tabs"]
+    
+    BottomNav --> Tab1["Home<br/>StudentHomeFragment"]
+    BottomNav --> Tab2["Progress<br/>StudentProgressFragment"]
+    BottomNav --> Tab3["Attendance<br/>StudentAttendanceFragment"]
+    BottomNav --> Tab4["Fees<br/>StudentFeesFragment"]
+    BottomNav --> Tab5["Activities<br/>StudentActivitiesFragment"]
+    
+    Tab1 --> Home1["Display Student Dashboard<br/>- Upcoming Sessions<br/>- Recent Announcements<br/>- Performance Summary"]
+    Home1 --> HomeAction["Quick Stats<br/>- Attendance %<br/>- Fees Status<br/>- Next Session"]
+    
+    Tab2 --> Progress1["View Performance"]
+    Progress1 --> ProgData["Display Progress Data<br/>- Skills Progress<br/>- Performance Metrics<br/>- Coach Feedback"]
+    ProgData --> EditProg["Edit Performance<br/>Coach Updates"]
+    
+    Tab3 --> Attend1["View Attendance"]
+    Attend1 --> AttendHistory["Display Attendance Records<br/>- Date<br/>- Status<br/>- Coach"]
+    AttendHistory --> AttendStats["Attendance Statistics<br/>- Monthly %<br/>- Trends"]
+    
+    Tab4 --> Fees1["View Fee Status"]
+    Fees1 --> FeesList["Display Fees<br/>- Membership Fee<br/>- Session Fee<br/>- Misc Fees"]
+    FeesList --> FeeDetail["View Fee Details<br/>- Amount<br/>- Due Date<br/>- Status"]
+    
+    Fees1 --> Fees2["Record Payment"]
+    Fees2 --> PaymentForm["Payment Form<br/>- Amount<br/>- Payment Method<br/>- Date"]
+    PaymentForm --> PaymentSave["Save Payment<br/>Update Status"]
+    
+    Fees1 --> Fees3["View Payment History"]
+    Fees3 --> PaymentHist["Display All Payments<br/>- Date<br/>- Amount<br/>- Method"]
+    
+    Tab5 --> Activities1["View Notifications"]
+    Activities1 --> ActivityList["Display Activity Feed<br/>- Announcements<br/>- Updates<br/>- Messages"]
+    ActivityList --> ActivityDetail["Click for Details"]
+    
+    Tab5 --> Activities2["View Invoices"]
+    Activities2 --> InvoiceList["Display All Invoices"]
+    InvoiceList --> InvoiceView["View Invoice Details<br/>PDF Download Option"]
+            </div>
+            <div class="flow-details">
+                <h3>Student Dashboard Features:</h3>
+                <ul>
+                    <li><strong>Home Tab:</strong> Dashboard overview with upcoming sessions and announcements</li>
+                    <li><strong>Progress Tab:</strong> Performance metrics and coach feedback</li>
+                    <li><strong>Attendance Tab:</strong> View attendance history and statistics</li>
+                    <li><strong>Fees Tab:</strong> View fees, record payments, and payment history</li>
+                    <li><strong>Activities Tab:</strong> View announcements and download invoices</li>
+                    <li>Real-time synchronization with Firebase</li>
+                    <li>Invoice generation and PDF download capability</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 5: Financial Management -->
+        <div class="flowchart-section" id="section-5">
+            <h2><span class="icon">💰</span>Financial Management Complete Flow</h2>
+            <div class="flowchart-description">
+                <strong>Overview:</strong> Complete financial management system handling fees, payments, earnings, expenses, and reports. Includes validation, Firebase integration, and comprehensive reporting.
+            </div>
+            <div class="mermaid">
+graph TD
+    FeeFlow["💰 Financial Management Flow"]
+    
+    FeeFlow --> AddFee["Add Fee Activity<br/>Coach/Admin"]
+    AddFee --> FeeForm["Fee Form<br/>- Student Name<br/>- Fee Type<br/>- Amount<br/>- Due Date"]
+    FeeForm --> SaveFee["Save to Firebase<br/>- fees node<br/>- student record"]
+    SaveFee --> FeeNotify["Notify Student<br/>Push Notification"]
+    
+    FeeFlow --> PaymentFlow["Record Payment<br/>PaymentAdapter"]
+    PaymentFlow --> PaySelect["Select Student<br/>View Outstanding Fees"]
+    PaySelect --> PayForm["Payment Form<br/>- Amount<br/>- Payment Method<br/>- Date"]
+    PayForm --> ValidateAmount["Validate Amount<br/>Against Outstanding"]
+    ValidateAmount -->|Valid| SavePay["Save Payment<br/>- payments node<br/>- Update fee status"]
+    ValidateAmount -->|Invalid| PayError["Show Error<br/>Amount Exceeds Due"]
+    PayError --> PayForm
+    SavePay --> UpdateStudent["Update Student Record<br/>- Total Paid<br/>- Balance"]
+    UpdateStudent --> PaySuccess["Show Success<br/>Generate Receipt"]
+    
+    FeeFlow --> ReportFlow["Fee Status Report"]
+    ReportFlow --> ReportView["Display Report<br/>- Total Fees<br/>- Total Collected<br/>- Pending"]
+    ReportView --> FilterReport["Filter by<br/>- Student<br/>- Date Range<br/>- Status"]
+    
+    FeeFlow --> EarningFlow["Earnings Management"]
+    EarningFlow --> AddEarn["Add Earning<br/>Coach Input"]
+    AddEarn --> EarnForm["Earning Form<br/>- Title<br/>- Amount<br/>- Date<br/>- Category"]
+    EarnForm --> SaveEarn["Save to Firebase<br/>- earnings node"]
+    SaveEarn --> GrossEarn["Calculate Gross Earnings<br/>Total Income Period"]
+    
+    FeeFlow --> ExpenseFlow["Expense Management"]
+    ExpenseFlow --> AddExp["Add Expense<br/>Coach Input"]
+    AddExp --> ExpForm["Expense Form<br/>- Title<br/>- Amount<br/>- Date<br/>- Category"]
+    ExpForm --> SaveExp["Save to Firebase<br/>- expenses node"]
+    SaveExp --> TotalExp["Calculate Total Expenses"]
+    
+    GrossEarn --> PayoutReport["Payout Report<br/>Coach Earnings"]
+    TotalExp --> PayoutReport
+    PayoutReport --> PayoutView["Display<br/>- Income<br/>- Expenses<br/>- Net Profit"]
+            </div>
+            <div class="flow-details">
+                <h3>Financial Features:</h3>
+                <ul>
+                    <li><strong>Fee Management:</strong> Add, track, and manage student fees</li>
+                    <li><strong>Payment Recording:</strong> Record payments with validation</li>
+                    <li><strong>Reports:</strong> Fee status reports with filtering options</li>
+                    <li><strong>Earnings:</strong> Track income from various sources</li>
+                    <li><strong>Expenses:</strong> Track and manage expenses</li>
+                    <li><strong>Payout Reports:</strong> View net earnings after expenses</li>
+                    <li>All transactions stored in Firebase with audit trail</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 6: Admin Management -->
+        <div class="flowchart-section" id="section-6">
+            <h2><span class="icon">🔧</span>Admin & Management Complete Flow</h2>
+            <div class="flowchart-description">
+                <strong>Overview:</strong> Complete admin interface for managing trainers, players, announcements, staff, reports, and academy settings.
+            </div>
+            <div class="mermaid">
+graph TD
+    AdminFlow["🔧 Admin & Academy Management"]
+    
+    AdminFlow --> TrainerMgmt["Trainer Management"]
+    TrainerMgmt --> AddTrainer["Add Trainer Activity"]
+    AddTrainer --> TrainerForm["Trainer Form<br/>- Name<br/>- Email<br/>- Phone<br/>- Sport Type<br/>- Batch"]
+    TrainerForm --> SaveTrainer["Save to Firebase<br/>- trainers node<br/>- Generate ID"]
+    SaveTrainer --> ActiveTrainers["View Active Trainers"]
+    ActiveTrainers --> TrainerDetail["Trainer Details<br/>- Contact<br/>- Sessions<br/>- Students"]
+    
+    AdminFlow --> PlayerMgmt["Player Management"]
+    PlayerMgmt --> AddPlayer["Add Player Activity"]
+    AddPlayer --> PlayerForm["Player Form<br/>- Name<br/>- Email<br/>- Phone<br/>- DOB<br/>- Batch"]
+    PlayerForm --> SavePlayer["Save to Firebase<br/>- players node<br/>- Generate ID"]
+    SavePlayer --> TotalPlayers["View Total Players"]
+    TotalPlayers --> PlayerDetail["Player Details<br/>- Attendance<br/>- Performance<br/>- Fees<br/>- Documents"]
+    
+    AdminFlow --> AnnounceMgmt["Announcement Management"]
+    AnnounceMgmt --> AddAnnounce["Add Announcement<br/>AdminaddAnnounceActivity"]
+    AddAnnounce --> AnnounceForm["Form<br/>- Title<br/>- Content<br/>- Target Audience<br/>- Date"]
+    AnnounceForm --> SaveAnnounce["Save to Firebase<br/>- announcements node"]
+    SaveAnnounce --> NotifyAll["Send Push Notification<br/>OneSignal"]
+    NotifyAll --> AnnounceDist["Distribute to All Users"]
+    
+    AdminFlow --> StaffMgmt["Staff Management"]
+    StaffMgmt --> ViewStaff["View All Staff"]
+    ViewStaff --> StaffType["Filter by Role<br/>- Coach<br/>- Trainer<br/>- Admin"]
+    StaffType --> StaffAction["Staff Actions<br/>- View Details<br/>- Edit Info<br/>- Deactivate"]
+    
+    AdminFlow --> ReportsMgmt["Reports & Analytics"]
+    ReportsMgmt --> AttendReport["Attendance Reports"]
+    AttendReport --> AttendView["View<br/>- By Student<br/>- By Trainer<br/>- By Date Range"]
+    
+    ReportsMgmt --> FeeReport["Fee & Payment Reports"]
+    FeeReport --> FeeView["View<br/>- Total Revenue<br/>- Paid/Pending<br/>- By Student"]
+    
+    ReportsMgmt --> PerformReport["Performance Reports"]
+    PerformReport --> PerfView["View<br/>- Student Progress<br/>- Attendance%<br/>- Skills"]
+    
+    AdminFlow --> SettingsMgmt["Settings Management"]
+    SettingsMgmt --> ProfileEdit["Edit Profile"]
+    ProfileEdit --> ProfileForm["- Academy Name<br/>- Contact Info<br/>- Address<br/>- Logo"]
+    
+    SettingsMgmt --> ChangePwd["Change Password"]
+    ChangePwd --> PwdForm["Password Change<br/>- Current<br/>- New<br/>- Confirm"]
+            </div>
+            <div class="flow-details">
+                <h3>Admin Capabilities:</h3>
+                <ul>
+                    <li><strong>Trainer Management:</strong> Add, view, and manage trainer profiles</li>
+                    <li><strong>Player Management:</strong> Add players and view comprehensive profiles</li>
+                    <li><strong>Announcements:</strong> Create and distribute announcements to users</li>
+                    <li><strong>Staff Management:</strong> View and manage all staff members</li>
+                    <li><strong>Reports:</strong> Generate attendance, fee, and performance reports</li>
+                    <li><strong>Settings:</strong> Edit academy profile and change password</li>
+                    <li>Full control over academy operations</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 7: Attendance & Performance -->
+        <div class="flowchart-section" id="section-7">
+            <h2><span class="icon">📋</span>Attendance & Performance Complete Flow</h2>
+            <div class="flowchart-description">
+                <strong>Overview:</strong> Complete attendance tracking and performance management system with marking, viewing, filtering, and performance ratings.
+            </div>
+            <div class="mermaid">
+graph TD
+    AttendFlow["📋 Attendance & Performance Flow"]
+    
+    AttendFlow --> MarkAttend["Mark Attendance<br/>MarkAttendanceActivity"]
+    MarkAttend --> SelectClass["Select Class/Session"]
+    SelectClass --> LoadStudents["Load Students in Class"]
+    LoadStudents --> CheckboxList["Display Student List<br/>Checkboxes for Present/Absent"]
+    CheckboxList --> SubmitAttend["Submit Attendance"]
+    SubmitAttend --> ValidateAttend["Validate<br/>- At least one marked<br/>- Valid date"]
+    ValidateAttend -->|Valid| SaveAttend["Save to Firebase<br/>- attendance node<br/>- Timestamp"]
+    ValidateAttend -->|Invalid| AttendError["Show Error<br/>Correct & Retry"]
+    SaveAttend --> AttendSuccess["Success Message<br/>Auto Close Form"]
+    
+    AttendFlow --> ViewAttend["View Attendance<br/>AttendanceFragment"]
+    ViewAttend --> DateFilter["Filter by<br/>- Date Range<br/>- Class/Session"]
+    DateFilter --> AttendList["Display Records<br/>- Date<br/>- Student Name<br/>- Status"]
+    AttendList --> AttendDetail["Click for Details<br/>- Time Marked<br/>- Marked By"]
+    
+    AttendFlow --> MyCoachAttend["Coach Attendance<br/>MycoachAttendanceActivity"]
+    MyCoachAttend --> SelectBatch["Select Batch/Class"]
+    SelectBatch --> ViewCoachAttend["View Attendance Records<br/>- Total Present<br/>- Total Absent<br/>- Percentage"]
+    ViewCoachAttend --> ExportAttend["Export/Print Report"]
+    
+    AttendFlow --> PerfFlow["Performance Management"]
+    PerfFlow --> ViewPerf["View Performance"]
+    ViewPerf --> PerfDisplay["Display<br/>- Skills Rating<br/>- Progress<br/>- Coach Notes"]
+    PerfDisplay --> EditPerfData["Coach/Admin Can Edit<br/>Update Ratings"]
+    EditPerfData --> SavePerfData["Save Performance<br/>- Timestamp<br/>- Last Updated By"]
+    
+    PerfFlow --> PerformanceEdit["Performance Edit Activity"]
+    PerformanceEdit --> SelectStudent["Select Student<br/>Batch"]
+    SelectStudent --> PerfForm["Performance Form<br/>- Skill Areas<br/>- Ratings 1-10<br/>- Comments<br/>- Goals"]
+    PerfForm --> SubmitPerf["Submit Changes"]
+    SubmitPerf --> SavePerf["Save to Firebase<br/>Update Student Record"]
+    SavePerf --> PerfNotify["Notify Student<br/>Performance Updated"]
+    
+    PerfFlow --> ProgressFragment["Student Progress View<br/>StudentProgressFragment"]
+    ProgressFragment --> PerfStats["Display Progress Stats<br/>- Chart/Graph<br/>- Improvement Trend<br/>- Badges"]
+    PerfStats --> PerfHistory["View History<br/>Performance Changes"]
+            </div>
+            <div class="flow-details">
+                <h3>Key Features:</h3>
+                <ul>
+                    <li><strong>Mark Attendance:</strong> Quick attendance marking with validation</li>
+                    <li><strong>View Records:</strong> Comprehensive attendance history with filters</li>
+                    <li><strong>Batch Attendance:</strong> View attendance percentages by batch</li>
+                    <li><strong>Performance Tracking:</strong> Update and view performance metrics</li>
+                    <li><strong>Progress Charts:</strong> Visual representation of student progress</li>
+                    <li><strong>Reports:</strong> Export and print attendance reports</li>
+                    <li>Real-time Firebase synchronization</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 8: Database Structure -->
+        <div class="flowchart-section" id="section-8">
+            <h2><span class="icon">🗄️</span>Firebase Database Structure</h2>
+            <div class="flowchart-description">
+                <strong>Overview:</strong> Complete Firebase Realtime Database structure with all nodes and their fields. This is the backbone of data persistence.
+            </div>
+            <div class="mermaid">
+graph TD
+    DataFlow["🗄️ Firebase Database Structure"]
+    
+    DataFlow --> Users["users Node"]
+    Users --> AdminUser["Admin/Academy<br/>- academyId<br/>- email<br/>- phone<br/>- password<br/>- academyName<br/>- address<br/>- logo<br/>- createdAt"]
+    Users --> CoachUser["Coach<br/>- coachId<br/>- academyId<br/>- email<br/>- phone<br/>- name<br/>- batches<br/>- students<br/>- joinDate"]
+    Users --> TrainerUser["Trainer<br/>- trainerId<br/>- academyId<br/>- email<br/>- phone<br/>- name<br/>- specialty<br/>- batches"]
+    Users --> StudentUser["Student<br/>- studentId<br/>- academyId<br/>- email<br/>- phone<br/>- name<br/>- dob<br/>- batch<br/>- coach<br/>- enrollDate"]
+    
+    DataFlow --> Attendance["attendance Node"]
+    Attendance --> AttendRecord["Records<br/>- attendanceId<br/>- studentId<br/>- date<br/>- status<br/>- class<br/>- markedBy<br/>- timestamp"]
+    
+    DataFlow --> Fees["fees Node"]
+    Fees --> FeeRecord["Fee Records<br/>- feeId<br/>- studentId<br/>- type<br/>- amount<br/>- dueDate<br/>- status<br/>- createdBy"]
+    
+    DataFlow --> Payments["payments Node"]
+    Payments --> PayRecord["Payment Records<br/>- paymentId<br/>- studentId<br/>- amount<br/>- method<br/>- date<br/>- transactionId<br/>- status"]
+    
+    DataFlow --> Announcements["announcements Node"]
+    Announcements --> AnnounceRecord["Announcements<br/>- announcementId<br/>- title<br/>- content<br/>- createdBy<br/>- createdAt<br/>- audience<br/>- image"]
+    
+    DataFlow --> Earnings["earnings Node"]
+    Earnings --> EarnRecord["Earnings Records<br/>- earningId<br/>- coachId<br/>- amount<br/>- title<br/>- date<br/>- category"]
+    
+    DataFlow --> Expenses["expenses Node"]
+    Expenses --> ExpRecord["Expense Records<br/>- expenseId<br/>- coachId<br/>- amount<br/>- title<br/>- date<br/>- category"]
+    
+    DataFlow --> Performance["performance Node"]
+    Performance --> PerfRecord["Performance Data<br/>- performanceId<br/>- studentId<br/>- ratings<br/>- comments<br/>- updatedBy<br/>- timestamp"]
+            </div>
+            <div class="flow-details">
+                <h3>Database Nodes Explained:</h3>
+                <ul>
+                    <li><strong>users:</strong> All user profiles across roles</li>
+                    <li><strong>attendance:</strong> Complete attendance tracking records</li>
+                    <li><strong>fees:</strong> Fee assignments and management</li>
+                    <li><strong>payments:</strong> Payment transaction records</li>
+                    <li><strong>announcements:</strong> Academy-wide announcements</li>
+                    <li><strong>earnings:</strong> Coach income records</li>
+                    <li><strong>expenses:</strong> Academy expense tracking</li>
+                    <li><strong>performance:</strong> Student performance ratings and feedback</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 9: Notifications Flow -->
+        <div class="flowchart-section" id="section-9">
+            <h2><span class="icon">🔔</span>Notifications & Communication Flow</h2>
+            <div class="flowchart-description">
+                <strong>Overview:</strong> Complete push notification system using OneSignal integration. Handles user authentication, tagging, and event-driven notifications.
+            </div>
+            <div class="mermaid">
+graph TD
+    NotifFlow["🔔 Notifications & Communication Flow"]
+    
+    NotifFlow --> OneSignal["OneSignal Integration<br/>MyFirebaseMessagingService"]
+    
+    OneSignal --> UserAuth["User Authentication<br/>Upon Login"]
+    UserAuth --> LoginSync["Sync OneSignal ID<br/>OneSignal.login userId"]
+    LoginSync --> TagRole["Add User Tags<br/>- role: staff/student/trainer<br/>- academyId<br/>- email"]
+    
+    OneSignal --> PushEvents["Push Notification Events"]
+    
+    PushEvents --> AnnouncePush["Announcement Posted"]
+    AnnouncePush --> CreateAnnounce["Admin Creates Announcement"]
+    CreateAnnounce --> SaveAndNotify["Save to Firebase<br/>Trigger Push"]
+    SaveAndNotify --> SendPush["Send via OneSignal<br/>To Target Users"]
+    SendPush --> UserNotif["User Receives Notification<br/>Alert & Badge"]
+    UserNotif --> UserView["User Views Announcement<br/>In App or via Intent"]
+    
+    PushEvents --> FeePush["Fee Notification"]
+    FeePush --> AddFeeAction["Coach/Admin Creates Fee"]
+    AddFeeAction --> FeeSaveNotif["Save to Firebase<br/>Trigger Push"]
+    FeeSaveNotif --> FeeNotifSend["Send to Student<br/>Fee Due Alert"]
+    FeeNotifSend --> FeeUserNotif["Student Notified<br/>Outstanding Fee"]
+    
+    PushEvents --> AttendPush["Attendance Notification"]
+    AttendPush --> MarkAttendAction["Mark Attendance"]
+    MarkAttendAction --> AttendSave["Save to Firebase<br/>Update Status"]
+    AttendSave --> AttendNotifSend["Send to Student<br/>Attendance Recorded"]
+    AttendNotifSend --> AttendUserNotif["Student Notified<br/>Attendance Status"]
+    
+    PushEvents --> PerfPush["Performance Update"]
+    PerfPush --> UpdatePerfAction["Coach Updates Performance"]
+    UpdatePerfAction --> PerfSave["Save to Firebase"]
+    PerfSave --> PerfNotifSend["Send to Student<br/>Performance Updated"]
+    PerfNotifSend --> PerfUserNotif["Student Notified<br/>New Performance Review"]
+    
+    NotifFlow --> MessageReceive["Message Reception<br/>MyFirebaseMessagingService"]
+    MessageReceive --> OnMessage["onMessageReceived Callback"]
+    OnMessage --> ParseData["Parse Message Data<br/>- Type<br/>- Content<br/>- ID"]
+    ParseData --> BuildNotif["Build Notification<br/>- Title<br/>- Body<br/>- Actions"]
+    BuildNotif --> ShowNotif["Display Notification<br/>Sound + Vibration"]
+    
+    NotifFlow --> NotifActions["User Actions"]
+    NotifActions --> TapNotif["User Taps Notification"]
+    TapNotif --> LaunchApp["Launch App<br/>Open Relevant Screen"]
+    LaunchApp --> DeepLink["Deep Link to Content<br/>- Announcement Detail<br/>- Fee Information<br/>- Performance Update"]
+            </div>
+            <div class="flow-details">
+                <h3>Notification System Features:</h3>
+                <ul>
+                    <li><strong>OneSignal Integration:</strong> Cloud-based push notification service</li>
+                    <li><strong>User Tagging:</strong> Segment users by role and academy</li>
+                    <li><strong>Event Triggers:</strong> Automated notifications for key events</li>
+                    <li><strong>Announcement Distribution:</strong> Broadcast messages to all users</li>
+                    <li><strong>Fee Notifications:</strong> Alert students about outstanding fees</li>
+                    <li><strong>Attendance Updates:</strong> Notify students of marked attendance</li>
+                    <li><strong>Performance Alerts:</strong> Notify students of updated performance</li>
+                    <li><strong>Deep Linking:</strong> Direct users to relevant content</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 10: System Architecture -->
+        <div class="flowchart-section" id="section-10">
+            <h2><span class="icon">🏗️</span>System Architecture Overview</h2>
+            <div class="flowchart-description">
+                <strong>Overview:</strong> Complete system architecture showing all layers from user interface through to backend services and Firebase integration.
+            </div>
+            <div class="mermaid">
+graph TB
+    Users["👥 Users"]
+    Students["👤 Students/Players"]
+    Coaches["🏃 Coaches"]
+    Trainers["👨‍🏫 Trainers"]
+    Admins["🔧 Admins/Academy"]
+    
+    Users --> Students
+    Users --> Coaches
+    Users --> Trainers
+    Users --> Admins
+    
+    AppLayer["📱 Android Application Layer"]
+    
+    Students --> AppLayer
+    Coaches --> AppLayer
+    Trainers --> AppLayer
+    Admins --> AppLayer
+    
+    AppLayer --> Activities["Activities<br/>- LoginActivity<br/>- SplashActivity<br/>- Dashboard Activities"]
+    AppLayer --> Fragments["Fragments<br/>- HomeFragment<br/>- AttendanceFragment<br/>- ProfileFragment<br/>- FeesFragment"]
+    AppLayer --> Adapters["Adapters<br/>- RecyclerView Adapters<br/>- Data Display"]
+    
+    Activities --> Logic["Business Logic Layer"]
+    Fragments --> Logic
+    Adapters --> Logic
+    
+    Logic --> DataAccess["Data Access Layer"]
+    DataAccess --> Firebase["Firebase Realtime Database<br/>- users<br/>- attendance<br/>- fees<br/>- payments<br/>- announcements<br/>- earnings<br/>- expenses<br/>- performance"]
+    
+    DataAccess --> Auth["Firebase Auth<br/>- User Authentication"]
+    
+    Logic --> Storage["Local Storage<br/>SharedPreferences<br/>- Session Data<br/>- User Info<br/>- Preferences"]
+    
+    Firebase --> Firebase1["Firebase Services"]
+    Auth --> Firebase1
+    Storage --> Firebase1
+    
+    Firebase1 --> Push["Push Notifications<br/>OneSignal"]
+    Firebase1 --> Analytics["Firebase Analytics"]
+    Firebase1 --> Cloud["Cloud Functions<br/>Backend Logic"]
+    
+    Push --> Devices["📱 User Devices<br/>Notifications"]
+    
+    Logic --> Network["Network Layer<br/>HTTP/REST"]
+    
+    AppLayer --> Security["Security Layer<br/>- SSL/TLS<br/>- Password Encryption<br/>- Session Management"]
+    
+    Security --> Permissions["Android Permissions<br/>- INTERNET<br/>- NOTIFICATIONS<br/>- STORAGE"]
+    
+    Permissions --> System["Android System"]
+            </div>
+            <div class="flow-details">
+                <h3>Architecture Layers:</h3>
+                <ul>then chk this and give me updated code here for this n
+                    <li><strong>Presentation Layer:</strong> Activities, Fragments, Adapters</li>
+                    <li><strong>Business Logic Layer:</strong> Data processing and business rules</li>
+                    <li><strong>Data Access Layer:</strong> Firebase and local storage access</li>
+                    <li><strong>Backend Services:</strong> Firebase Realtime DB, Auth, Functions</li>
+                    <li><strong>Push Notifications:</strong> OneSignal integration</li>
+                    <li><strong>Security Layer:</strong> SSL/TLS, encryption, session management</li>
+                    <li><strong>Android System:</strong> Device permissions and OS features</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="breadcrumb">
+            <a onclick="showSection(1)">Home</a> / 
+            <span id="current-section">Authentication</span>
+        </div>
+
+        <div class="navigation">
+            <button onclick="previousSection()" id="prev-btn">← Previous</button>
+            <span class="page-counter">
+                Page <span id="current-page">1</span> of 10
+            </span>
+            <button onclick="nextSection()" id="next-btn">Next →</button>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Sports Academy App | Complete Flowcharts Documentation</p>
+            <p>All flowcharts created for comprehensive system understanding and project documentation</p>
+        </footer>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 10;
+
+        const sectionTitles = [
+            "Authentication & Registration",
+            "Main App Flow",
+            "Coach Dashboard",
+            "Student Dashboard",
+            "Financial Management",
+            "Admin & Management",
+            "Attendance & Performance",
+            "Database Structure",
+            "Notifications & Communication",
+            "System Architecture"
+        ];
+
+        function showSection(sectionNum) {
+            // Hide all sections
+            for (let i = 1; i <= totalSections; i++) {
+                document.getElementById(`section-${i}`).classList.remove('active');
+            }
+            // Show selected section
+            document.getElementById(`section-${sectionNum}`).classList.add('active');
+            currentSection = sectionNum;
+            updateNavigation();
+            document.querySelector('.breadcrumb').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function nextSection() {
+            if (currentSection < totalSections) {
+                showSection(currentSection + 1);
+            }
+        }
+
+        function previousSection() {
+            if (currentSection > 1) {
+                showSection(currentSection - 1);
+            }
+        }
+
+        function updateNavigation() {
+            document.getElementById('current-page').textContent = currentSection;
+            document.getElementById('current-section').textContent = sectionTitles[currentSection - 1];
+            document.getElementById('prev-btn').disabled = currentSection === 1;
+            document.getElementById('next-btn').disabled = currentSection === totalSections;
+        }
+
+        // Initialize Mermaid
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+        mermaid.contentLoaded();
+
+        // Initialize on page load
+        updateNavigation();
+    </script>
+</body>
+</html>

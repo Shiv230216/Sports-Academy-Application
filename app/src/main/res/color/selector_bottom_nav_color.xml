@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Selected: Terracotta/Orange accent color from home fragment -->
+    <item android:color="#C1440E" android:state_checked="true" />
+    <!-- Unselected: Light gray for contrast on dark background -->
+    <item android:color="#9E9E9E" android:state_checked="false" />
+</selector>

@@ -1,0 +1,16 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <!-- Background color -->
+    <solid android:color="#FFFFFF"/> <!-- White circle -->
+
+    <!-- Optional border -->
+    <stroke
+        android:width="2dp"
+        android:color="#BDBDBD"/> <!-- Light gray border -->
+
+    <!-- Size (optional if used in ImageView) -->
+    <size
+        android:width="60dp"
+        android:height="60dp"/>
+</shape>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card_trainer"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginVertical="6dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="#FBF9F8">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Trainer Photo -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/trainer_photo_container"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            app:cardCornerRadius="28dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#FFF4ED"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <ImageView
+                android:id="@+id/image_trainer_photo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_player"
+                android:contentDescription="Trainer profile photo"
+                android:scaleType="centerInside"
+                android:padding="12dp"
+                app:tint="#C1440E" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- Menu Button (top-right) -->
+        <ImageButton
+            android:id="@+id/button_menu"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_more_vert"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Menu options"
+            app:tint="#5A5A5A"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Trainer Name -->
+        <TextView
+            android:id="@+id/text_trainer_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:text="Rajesh Kumar"
+            android:textColor="#1C1C1E"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintStart_toEndOf="@id/trainer_photo_container"
+            app:layout_constraintTop_toTopOf="@id/trainer_photo_container"
+            app:layout_constraintEnd_toStartOf="@id/button_menu" />
+
+        <!-- Trainer Designation -->
+        <TextView
+            android:id="@+id/text_trainer_designation"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="8dp"
+            android:text="Dribbling Coach"
+            android:textColor="#5A5A5A"
+            android:textSize="13sp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintStart_toStartOf="@id/text_trainer_name"
+            app:layout_constraintTop_toBottomOf="@id/text_trainer_name"
+            app:layout_constraintEnd_toEndOf="@id/text_trainer_name" />
+
+        <!-- Phone -->
+        <TextView
+            android:id="@+id/text_trainer_phone"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="48dp"
+            android:text="+91 98765 43210"
+            android:textColor="#1C1C1E"
+            android:textSize="14sp"
+            android:drawableStart="@drawable/ic_phone"
+            android:drawableTint="#C1440E"
+            android:drawablePadding="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintStart_toStartOf="@id/trainer_photo_container"
+            app:layout_constraintTop_toBottomOf="@id/trainer_photo_container"
+         />
+
+        <!-- Email -->
+        <TextView
+            android:id="@+id/text_trainer_email"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginEnd="48dp"
+            android:text="rajesh.kumar@example.com"
+            android:textColor="#1C1C1E"
+            android:textSize="14sp"
+            android:drawableStart="@drawable/ic_email"
+            android:drawableTint="#C1440E"
+            android:drawablePadding="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            app:layout_constraintStart_toStartOf="@id/text_trainer_phone"
+            app:layout_constraintTop_toBottomOf="@id/text_trainer_phone"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

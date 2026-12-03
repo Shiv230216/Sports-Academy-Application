@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Selected tab color -->
+    <item android:color="#0D0B0B" android:state_checked="true"/>
+
+    <!-- Unselected tab color -->
+    <item android:color="#2A2A2A"/>
+
+</selector>
